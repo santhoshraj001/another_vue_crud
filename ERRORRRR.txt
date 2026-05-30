@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+
+class controllervue extends Controller
+{
+    //
+    public function index(){
+        $employees = DB::table('another_vue_store')->get();
+        return response()->json($employees);
+    }
+    public function store(Request $request){
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'office' => 'required',
+            'age' => 'required|integer',
+            'salary' => 'required|integer'
+        ]);
+
+   $id =  DB::table('another_vue_store')->insert([
+    'name' => $request->name,
+    'email' => $request->email, 
+    'office' => $request->office,
+    'age' => $request->age,
+    'salary' => $request->salary
+    ]);
+
+        $employee = DB::table('another_vue_store')->where('id', $id)->first();
+        return response()->json($employee);
+    }
+}
